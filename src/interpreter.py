@@ -12,6 +12,7 @@ from assembler import (
     LOAD_CONSTANT,
     READ_MEMORY,
     WRITE_MEMORY,
+    POWER,
 )
 
 
@@ -75,11 +76,18 @@ def write_memory(memory, fields):
     destination = checked_address(memory[fields["C"]] + fields["D"])
     memory[destination] = memory[fields["B"]]
 
+def power(memory, fields):
+    """Возвести значение в степень и записать результат в память."""
+    base = memory[fields["C"]]
+    exponent_address = checked_address(memory[fields["D"]] + fields["B"])
+    exponent = memory[exponent_address]
+    memory[fields["E"]] = pow(base, exponent)
 
 OPERATIONS = {
     LOAD_CONSTANT: load_constant,
     READ_MEMORY: read_memory,
     WRITE_MEMORY: write_memory,
+    POWER: power,
 }
 
 
